@@ -25,12 +25,46 @@ Remote server, Streamable HTTP: `https://docxent.com/api/mcp`
 }
 ```
 
+### Free tools (no API key)
+
 | Tool | What it does |
 |---|---|
-| `get_pricing` | Price tiers in INR (no key needed) |
-| `order_property_report` | Order a report: district, taluka, village, survey/gat/CTS number |
+| `get_coverage` | What the report contains, where it is available, limits |
+| `get_pricing` | Price tiers in INR |
+| `list_places` | Valid districts, talukas and villages (Maharashtra) |
+| `search_acquisition_notices` | Gazette of India land-acquisition notices by village: S.O. number, Act, date, survey numbers |
+| `find_property` | Confirms a land record exists (by gat / survey number or owner name); returns area, masked holders and a `record_id` |
+| `get_sample_report` | Link to a masked sample report |
+
+### Tools that need an API key
+
+| Tool | What it does |
+|---|---|
+| `order_property_report` | Order a report: district, taluka, village, survey/gat/CTS number (pass `record_id` from `find_property`) |
 | `get_report_status` | Status; report and PDF links when ready |
 | `get_account` | Free reports left, prepaid credits, reports in progress |
+
+The server also exposes resources (`docxent://coverage`, `docxent://pricing`, `docxent://sample-report`) and a prompt, `verify_property`, that walks an agent through a full check.
+
+Machine-readable server card: https://docxent.com/api/mcp/server-card · https://docxent.com/.well-known/mcp.json
+
+### Try it in 10 seconds (no key)
+
+```bash
+curl -s https://docxent.com/api/mcp -H 'Content-Type: application/json' -d '{
+  "jsonrpc":"2.0","id":1,"method":"tools/call",
+  "params":{"name":"search_acquisition_notices","arguments":{"village":"Dahiwadi","district":"Satara"}}}'
+```
+
+More in [`examples/`](examples/): a zero-dependency Node client and a Python client.
+
+### Typical agent flow
+
+1. `list_places` → exact district, taluka, village names
+2. `find_property` → confirm the record, get `record_id`
+3. `search_acquisition_notices` → is the survey number in a highway or railway notice?
+4. `order_property_report` → order number
+5. `get_report_status` → report link and PDF
 
 ## REST API
 
@@ -67,6 +101,12 @@ Events: `report.ready`, `order.needs_information`, `order.failed`, `order.paymen
 | Corporate | 501+ | ₹209 |
 
 Limited-period offer prices, not a long-term contract. Get an API key at https://docxent.com/account.html (Developer API tab).
+
+## Free web tools
+
+- Land acquisition notice check: https://docxent.com/tools/land-acquisition-check.html
+- Stamp duty calculator, land unit converter, buying checklist and more: https://docxent.com/tools/
+- For lenders (collateral pre-check): https://docxent.com/lenders.html
 
 ## Support
 

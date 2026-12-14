@@ -1,0 +1,5 @@
+# DocXent MCP server
+> Remote MCP server (Streamable HTTP) at https://docxent.com/api/mcp for property verification in India (live for Maharashtra).
+Free tools: get_coverage, get_pricing, list_places, search_acquisition_notices, find_property, get_sample_report.
+Key tools: order_property_report, get_report_status, get_account. Keys: https://docxent.com/account.html
+Docs: https://docxent.com/developers.html · OpenAPI: https://docxent.com/openapi.json · Site guide: https://docxent.com/llms.txt

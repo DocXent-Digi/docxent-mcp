@@ -2,10 +2,26 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
   "name": "com.docxent/property-reports",
   "title": "DocXent Property Reports",
-  "description": "Property verification reports for India from government records: owners, loans, court cases, maps.",
-  "version": "1.0.2",
+  "description": "Property verification reports for India: owners, loans, court cases, acquisition notices, maps.",
+  "version": "1.1.0",
   "websiteUrl": "https://docxent.com/developers.html",
-  "repository": { "url": "https://github.com/DocXent-Digi/docxent-mcp", "source": "github" },
-  "icons": [{ "src": "https://docxent.com/logo-192.png", "mimeType": "image/png", "sizes": ["192x192"] }],
-  "remotes": [{ "type": "streamable-http", "url": "https://docxent.com/api/mcp" }]
+  "repository": {
+    "url": "https://github.com/DocXent-Digi/docxent-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://docxent.com/logo-192.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "192x192"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://docxent.com/api/mcp"
+    }
+  ]
 }
